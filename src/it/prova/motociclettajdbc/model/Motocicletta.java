@@ -20,6 +20,13 @@ public class Motocicletta {
     public Motocicletta() {
     }
 
+    public Motocicletta(String marca, String modello, Integer cilindrata, Date immatricolazione) {
+        this.marca = marca;
+        this.modello = modello;
+        this.cilindrata = cilindrata;
+        this.dataImmatricolazione = immatricolazione;
+    }
+
     public Long getId() {
         return id;
     }

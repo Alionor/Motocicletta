@@ -21,7 +21,7 @@ public class UpdateTest {
         System.out.println("############### test per l'update di un dato ###########################");
 
         //mi salvo un elemento da modificare (per convenzione il primo)
-        Motocicletta motoDaModificare = motociclettaDaoInstance.selectAll().get(0);
+        Motocicletta motoDaModificare = motociclettaDaoInstance.findById(1L);
         Motocicletta motoPerSostituire = new Motocicletta(
                 motoDaModificare.getId(),
                 "Kawasaki",
@@ -34,15 +34,13 @@ public class UpdateTest {
 
         System.out.println("motoDaModificare: " + motoDaModificare);
         System.out.println("motoPerSostituire: " + motoPerSostituire);
-        System.out.println("motoModificata: " + motociclettaDaoInstance.selectAll().get(0));
+        System.out.println("motoModificata: " + motociclettaDaoInstance.findById(motoDaModificare.getId()));
 
         if (result == 1) {
             System.out.println("##### test per update RIUSCITO ################");
         }else{
             System.out.println("##### test per update FALLITO ################");
         }
-
-
 
     }
 
