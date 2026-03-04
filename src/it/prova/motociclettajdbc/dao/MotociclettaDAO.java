@@ -110,8 +110,8 @@ public class MotociclettaDAO {
             ps = c.prepareStatement("UPDATE motocicletta SET marca=?, modello=?, cilindrata=?, dataimmatricolazione=? where id=?;");
             ps.setString(1, moto.getMarca());
             ps.setString(2, moto.getModello());
-            ps.setInt(4, moto.getCilindrata());
-            ps.setDate(3, new java.sql.Date(moto.getDataImmatricolazione().getTime()));
+            ps.setInt(3, moto.getCilindrata());
+            ps.setDate(4, new java.sql.Date(moto.getDataImmatricolazione().getTime()));
             ps.setLong(5, moto.getId());
 
             result = ps.executeUpdate();
