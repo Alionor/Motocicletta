@@ -7,14 +7,14 @@ public class Motocicletta {
     private String marca;
     private String modello;
     private Integer cilindrata;
-    private Date immatricolazione;
+    private Date dataImmatricolazione;
 
     public Motocicletta(Long id, String marca, String modello, Integer cilindrata, Date immatricolazione) {
         this.id = id;
         this.marca = marca;
         this.modello = modello;
         this.cilindrata = cilindrata;
-        this.immatricolazione = immatricolazione;
+        this.dataImmatricolazione = immatricolazione;
     }
 
     public Motocicletta() {
@@ -52,12 +52,12 @@ public class Motocicletta {
         this.cilindrata = cilindrata;
     }
 
-    public Date getImmatricolazione() {
-        return immatricolazione;
+    public Date getDataImmatricolazione() {
+        return dataImmatricolazione;
     }
 
-    public void setImmatricolazione(Date immatricolazione) {
-        this.immatricolazione = immatricolazione;
+    public void setDataImmatricolazione(Date immatricolazione) {
+        this.dataImmatricolazione = immatricolazione;
     }
 
     @Override
@@ -67,7 +67,7 @@ public class Motocicletta {
                 ", marca='" + marca + '\'' +
                 ", modello='" + modello + '\'' +
                 ", cilindrata=" + cilindrata +
-                ", immatricolazione=" + immatricolazione +
+                ", immatricolazione=" + dataImmatricolazione +
                 '}';
     }
 }
