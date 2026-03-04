@@ -14,15 +14,15 @@ public class MotociclettaDAO {
 
     // SELECT BY ID
     public Motocicletta findById(Long id) {
-        if (id == null || id < 0) throw new RuntimeException("Id inserito non valido.");
+        if (id == null || id <= 0) throw new RuntimeException("Id inserito non valido.");
         Connection c = null;
-        PreparedStatement ps = null;
-        ResultSet rs = null;
+        PreparedStatement ps = null;    // necessario per "comporre" la query sql
+        ResultSet rs = null;            // necessario per salvare in un dato da poter utilizzare il risultato della query
         Motocicletta moto = null;
 
         try {
             c = MyConnection.getConnection();
-            ps = c.prepareStatement("select * from motocicletta m where m.id=?;");
+            ps = c.prepareStatement("select * from motocicletta m where m.id=?;");      //prepareStatement() appartiene all'interfaccia Connection e si occupa di inviare la query a sql
             ps.setLong(1, id);
 
             rs = ps.executeQuery();
@@ -42,9 +42,9 @@ public class MotociclettaDAO {
 
         } finally {
             try {
-                rs.close();
-                ps.close();
-                c.close();
+                rs.close();     // Il ResultSet tiene in memoria i dati letti dal database: non chiudendolo si mantiene la memoria occupata.
+                ps.close();     // Il PreparedStatement tiene la query compilata nel database: non chiudendolo, si accumulano statement e si intasa il db
+                c.close();      // Connessione fisica al db, consuma risorse.
 
             } catch (Exception e) {
                 e.printStackTrace();
@@ -59,7 +59,7 @@ public class MotociclettaDAO {
 
         Connection c = null;
         ResultSet rs = null;
-        Statement s = null;
+        Statement s = null;         // basta "statement" quando la query non deve essere "composta"
         Motocicletta moto = null;
         List<Motocicletta> result = new ArrayList<>();
 
@@ -98,9 +98,8 @@ public class MotociclettaDAO {
     }
 
     // UPDATE
-
     public int update(Motocicletta moto) {
-        if (moto == null) throw new RuntimeException("Oggetto inserito non valido.");
+        if (moto == null || !(moto instanceof Motocicletta)) throw new RuntimeException("Oggetto inserito non valido.");
 
         Connection c = null;
         PreparedStatement ps = null;
@@ -166,7 +165,7 @@ public class MotociclettaDAO {
     // INSERT
 
     public int insert(Motocicletta moto) {
-        if (moto == null) throw new RuntimeException("Oggetto inserito non valido.");
+        if (moto == null || !(moto instanceof Motocicletta)) throw new RuntimeException("Oggetto inserito non valido.");
 
         Connection c = null;
         PreparedStatement ps = null;
@@ -198,6 +197,7 @@ public class MotociclettaDAO {
         }
         return result;
     }
+
 
     /*
     PreparedStatement -> per inviare una query parametrizzata al database
